@@ -63,6 +63,7 @@ export default function App() {
         <Route path="/workbench/mine" element={<Mine />} />
         <Route path="/admin" element={<Admin />} />
       </Routes>
+      <a href="https://facet.finddatatech.cloud/#/domains/gov-politics" target="_blank" rel="noopener noreferrer" className="text-sm text-neutral-500 hover:text-neutral-900">{lang === "zh" ? "查看领域方案" : "View solution"} ↗</a>
       <SiteFooter brand="政心 Zhengxin" tagline="寻数·识律家族 —— 政情数据底座与读面" links={[{ href: "https://www.finddatatech.cloud/", label: "寻数官网" }]} />
           <SiteCopilotMount line="zhengxin" lineName="政心" navTargets={["/workbench", "/docs"] as const} />
 </div>
