@@ -36,7 +36,7 @@ from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from . import config, llm, llm_ledger
+from . import config, db, llm, llm_ledger
 from .auth import require_user
 from .guard import guard_output
 from .infostream_client import (
@@ -80,13 +80,9 @@ def _new_id() -> str:  # 预留：快照外显 id（当前以 issue 为主键）
 
 
 def connect(db_path: str | None = None) -> sqlite3.Connection:
-    """脉搏环库连接（config.pulse_db_path；照 personal.connect 习惯）。"""
-    path = db_path or config.pulse_db_path()
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(path)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode=WAL")
-    conn.execute(PULSE_DDL)
+    """脉搏环库连接（PG 优先；未设 FD_ZHENGXIN_PG_URI 回退 SQLite）。"""
+    conn = db.connect(db_path or config.pulse_db_path())
+    conn.executescript(PULSE_DDL)
     return conn
 
 

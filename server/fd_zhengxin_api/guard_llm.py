@@ -20,7 +20,7 @@ import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-from . import llm, llm_ledger
+from . import db, llm, llm_ledger
 from .guard import Action
 
 SYSTEM_PROMPT = (
@@ -111,8 +111,8 @@ def _new_id() -> str:
 
 
 def _rows(conn: sqlite3.Connection) -> sqlite3.Connection:
-    """确保行按名字可取（照 personal.connect 习惯补 Row 工厂，幂等）。"""
-    if not isinstance(conn.row_factory, sqlite3.Row):  # pragma: no branch
+    """确保行按名字可取（PG 包装行已支持命名访问；SQLite 侧补 Row 工厂，幂等）。"""
+    if not db.is_pg() and not isinstance(conn.row_factory, sqlite3.Row):  # pragma: no branch
         conn.row_factory = sqlite3.Row
     return conn
 

@@ -36,7 +36,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import config, llm
+from . import config, db, llm
 
 SURFACES = ("locate", "perspectives", "genealogy", "pulse", "guard-grey", "personal-verify")
 """成本归属面清单：定位 / 视角 / 脉络（谱系）/ 脉搏环 / 守卫灰区 / 个人验证。"""
@@ -66,13 +66,9 @@ def _new_id() -> str:
 
 
 def connect(db_path: str | None = None) -> sqlite3.Connection:
-    """台账库连接（幂等建表；照 personal.connect 习惯：WAL + Row 工厂）。"""
-    path = db_path or config.ledger_db_path()
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(path)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode=WAL")
-    conn.executescript(LEDGER_DDL)  # 建表 + 索引两条语句，幂等可重放
+    """台账库连接（PG 优先；幂等建表；回退 SQLite：WAL + Row 工厂）。"""
+    conn = db.connect(db_path or config.ledger_db_path())
+    conn.executescript(LEDGER_DDL)
     return conn
 
 
@@ -82,8 +78,8 @@ def _check_surface(surface: str) -> None:
 
 
 def _rows(conn: sqlite3.Connection) -> sqlite3.Connection:
-    """注入的外部连接同样确保按名字取行（照 guard_llm._rows 习惯，幂等）。"""
-    if not isinstance(conn.row_factory, sqlite3.Row):  # pragma: no branch
+    """注入的外部连接同样确保按名字取行（PG 包装行已支持命名访问，幂等）。"""
+    if not db.is_pg() and not isinstance(conn.row_factory, sqlite3.Row):  # pragma: no branch
         conn.row_factory = sqlite3.Row
     return conn
 

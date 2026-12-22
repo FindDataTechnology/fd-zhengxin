@@ -24,6 +24,8 @@ dependencies = [
     # MCP 面（change zhengxin-mcp-surface）：谦面/萬星/壹座 都按 MCP 消费，
     # 没有这一层三处一个都用不上。版本与 fd-sentiment / fd-info 对齐。
     "fastmcp>=4.2.4,<5",
+    # 共享 PostgreSQL 后端（FD_ZHENGXIN_PG_URI 未设时回退 SQLite，驱动可选）。
+    "psycopg2-binary>=2.9",
 ]
 
 [project.optional-dependencies]

@@ -21,7 +21,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import config
+from . import config, db
 
 MIGRATIONS = [
     # 0001：理解卡 + 学习地图 + 理解年轮 + 审计（骨架）
@@ -134,18 +134,19 @@ def now() -> str:
 
 
 def connect(db_path: str | None = None) -> sqlite3.Connection:
-    path = db_path or config.db_path()
-    p = Path(path)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(path)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode=WAL")
-    conn.execute("PRAGMA foreign_keys=ON")
-    return conn
+    """打开个人层库连接（PG 优先；未设 FD_ZHENGXIN_PG_URI 回退 SQLite）。"""
+    return db.connect(db_path or config.db_path())
 
 
 def migrate(conn: sqlite3.Connection) -> int:
-    """按序应用未执行的迁移（user_version 门，幂等可重放）。"""
+    """按序应用未执行的迁移。
+
+    - PG 模式：幂等 DDL（CREATE TABLE/INDEX IF NOT EXISTS），见 db.ZHENGXIN_DDL；
+    - SQLite 模式：user_version 门，MIGRATIONS 按序重放。
+    """
+    if db.is_pg():
+        db.ensure_schema(conn)
+        return len(db.ZHENGXIN_DDL)
     current = conn.execute("PRAGMA user_version").fetchone()[0]
     for i, ddl in enumerate(MIGRATIONS, start=1):
         if i > current:
