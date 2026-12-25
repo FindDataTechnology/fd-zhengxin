@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@finddatatechnology/facet-tokens/tokens.css";
 
 /* 政心 Zhengxin — 书斋世界。
    形制照 fd-zhesi（宋体衬线 display + 藏青血统），色温更沉着：
@@ -21,6 +22,21 @@
   --color-pine: #3d6b5e;
   --color-pine-soft: #e2ece8;
   --color-moon: #e9ebf5;
+}
+
+/* facet 语义 token 覆写到政心书斋配色（放在 tokens.css 与 @theme 之后，后者胜出），
+   保证新库组件不露默认蓝；--fc-* 别名层自动跟随这些语义变量。 */
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-paper);
+  --card-foreground: var(--color-ink);
+  --border: var(--color-line);
+  --input: var(--color-line-strong);
+  --ring: var(--color-pine);
+  --primary: var(--color-pine);
+  --primary-deep: var(--color-pine);
+  --primary-foreground: var(--color-paper);
 }
 
 html {

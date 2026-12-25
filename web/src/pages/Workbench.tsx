@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { EmptyState, ErrorState, LoadingState } from "@finddatatechnology/facet-components/ui-states";
 import { api, mapApiError, type ImpactResponse, type Loadable } from "../api/client";
 import { JudgmentLayerBlock } from "./workbench/JudgmentCard";
 
@@ -94,12 +95,10 @@ export default function Workbench() {
       </div>
 
       {result?.status === "loading" ? (
-        <p className="mt-8 text-sm text-neutral-400">{t("workbench.loading")}</p>
+        <LoadingState type="table" rows={3} label={t("workbench.loading")} className="mt-8" />
       ) : null}
       {result?.status === "unavailable" || result?.status === "error" ? (
-        <p className="mt-8 rounded border border-dashed border-neutral-300 px-4 py-6 text-center text-sm text-neutral-500">
-          {result.message}
-        </p>
+        <ErrorState message={result.message} retryable={false} className="mt-8" />
       ) : null}
 
       {result?.status === "ready" ? <ResultView data={result.data} /> : null}
@@ -140,7 +139,7 @@ function ResultView({ data }: { data: ImpactResponse }) {
             </div>
           ))}
           {data.claims.length === 0 ? (
-            <p className="text-xs text-neutral-400">{t("workbench.noClaims")}</p>
+            <EmptyState size="sm" title={t("workbench.noClaims")} />
           ) : null}
         </div>
       </section>

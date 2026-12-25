@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@finddatatechnology/chat-kit": "^0.1.3",
+    "@finddatatechnology/facet-components": "^1.1.1",
+    "@finddatatechnology/facet-tokens": "^1.0.1",
     "i18next": "^26.4.2",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
