@@ -1,0 +1,120 @@
+# 机器可读任务计划 —— 派发器唯一读取的任务来源；tasks.md 是本文件的人读投影。
+tasks:
+  - id: "1.1"
+    kind: implement
+    role: tide-implementer
+    change: component-library-pilot-zhengxin
+    files:
+      - web/package.json
+      - web/package-lock.json
+      - web/src/main.tsx
+      - web/src/index.css
+    acceptance:
+      - id: build-green
+        kind: command-succeeds
+        command: npm --prefix web run build
+      - id: facet-components-dep-present
+        kind: file-contains
+        target: web/package.json
+        expect: "@finddatatechnology/facet-components"
+      - id: facet-tokens-dep-present
+        kind: file-contains
+        target: web/package.json
+        expect: "@finddatatechnology/facet-tokens"
+      - id: tokens-imported-before-theme
+        kind: file-contains
+        target: web/src/index.css
+        expect: "@finddatatechnology/facet-tokens/tokens.css"
+      - id: components-styles-imported
+        kind: file-contains
+        target: web/src/main.tsx
+        expect: "@finddatatechnology/facet-components/styles.css"
+    cls: codeable
+
+  - id: "1.2"
+    kind: implement
+    role: tide-implementer
+    change: component-library-pilot-zhengxin
+    needs: ["1.1"]
+    files:
+      - web/src/pages/SentinelFacetComponents.tsx
+      - web/src/pages/sentinel-facet-components.test.tsx
+      - web/src/App.tsx
+    acceptance:
+      - id: sentinel-test-green
+        kind: command-succeeds
+        command: npm --prefix web test -- src/pages/sentinel-facet-components.test.tsx
+      - id: sentinel-route-present
+        kind: file-contains
+        target: web/src/App.tsx
+        expect: /sentinel/facet-components
+      - id: build-green
+        kind: command-succeeds
+        command: npm --prefix web run build
+    cls: codeable
+
+  - id: "1.3"
+    kind: implement
+    role: tide-implementer
+    change: component-library-pilot-zhengxin
+    needs: ["1.1"]
+    files:
+      - web/src/pages/Workbench.tsx
+      - openspec/changes/component-library-pilot-zhengxin/notes/pilot-audit.md
+    acceptance:
+      - id: ui-states-import-present
+        kind: file-contains
+        target: web/src/pages/Workbench.tsx
+        expect: "@finddatatechnology/facet-components/ui-states"
+      - id: loading-state-used
+        kind: file-contains
+        target: web/src/pages/Workbench.tsx
+        expect: LoadingState
+      - id: error-state-used
+        kind: file-contains
+        target: web/src/pages/Workbench.tsx
+        expect: ErrorState
+      - id: empty-state-used
+        kind: file-contains
+        target: web/src/pages/Workbench.tsx
+        expect: EmptyState
+      - id: build-green
+        kind: command-succeeds
+        command: npm --prefix web run build
+      - id: tests-green
+        kind: command-succeeds
+        command: npm --prefix web test
+    cls: codeable
+
+  - id: "2.1"
+    kind: review
+    role: tide-reviewer
+    change: component-library-pilot-zhengxin
+    needs: ["1.2", "1.3"]
+    files: []
+    acceptance:
+      - id: specs-scenarios-present
+        kind: command-succeeds
+        command: node -e "const s=require('fs').readFileSync('openspec/changes/component-library-pilot-zhengxin/specs/component-adoption/spec.md','utf8');const r=(s.match(/^### Requirement:/gm)||[]).length;const c=(s.match(/^#### Scenario:/gm)||[]).length;if(r<3||c<r)throw new Error('expected >=3 requirements each with a scenario')"
+      - id: build-green
+        kind: command-succeeds
+        command: npm --prefix web run build
+    cls: codeable
+
+  - id: "3.1"
+    kind: verify
+    role: tide-verifier
+    change: component-library-pilot-zhengxin
+    needs: ["2.1"]
+    files: []
+    acceptance:
+      - id: openspec-strict-zero
+        kind: command-succeeds
+        command: openspec validate component-library-pilot-zhengxin --strict
+      - id: build-green
+        kind: command-succeeds
+        command: npm --prefix web run build
+      - id: tests-green
+        kind: command-succeeds
+        command: npm --prefix web test
+    cls: codeable

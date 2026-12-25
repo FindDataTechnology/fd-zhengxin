@@ -1,0 +1,7 @@
+schema: spec-driven
+
+context: |
+  政心（Zhengxin）：政情数据底座与读面产品，React 19 + Vite + Tailwind 4。
+  组件库试点：2026-12-25 起把 web 从本地 @ds/atoms 转发层逐步接入 @finddatatechnology/facet-components
+  与 @finddatatechnology/facet-tokens；保留 @ds/atoms 作为未迁移控件实现，不回改共享 DS 工具链。
+  产品蓝图与接入清单在 paas 仓 product-blueprints/facet-components.yaml 与 docs/component-library-adoption.json。
