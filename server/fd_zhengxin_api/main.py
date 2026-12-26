@@ -18,6 +18,7 @@ from .decisions_api import router as decisions_router
 from .judgment_api import router as judgment_router
 from .learning_map import router as learning_map_router
 from .situation_api import router as situation_router
+from .solution_ops import router as solution_ops_router
 
 # MCP 面（谦面 / 萬星 / 壹座 三处的消费入口）。
 # 必须在 FastAPI 构造**之前**建好——父 app 只能接受一个 lifespan，
@@ -43,6 +44,7 @@ app.include_router(impact.router)  # 影响面环（/api/v1/loops/impact，不�
 app.include_router(situation_router)  # 处境档案（/api/v1/situation，经济处境四轴）
 app.include_router(decisions_router)  # 决策留痕（/api/v1/decisions，追加式不评价）
 app.include_router(judgment_router)  # 判断偏好（/api/v1/judgment/prefs，默认全开）
+app.include_router(solution_ops_router)  # FACET solution-ops/v1 只读读面（匿名）
 
 app.add_middleware(
     CORSMiddleware,
