@@ -97,7 +97,7 @@ llm_ledger.list_entries(surface="locate", limit=100)   # 明细，时间倒序�
 - **冻结**（`pulse.freeze`，ingest 内置）：只写 `frozen_reason`（JSON `{code, detail}`）与 `updated_at`；**光谱快照、键集游标、last_updated_at 原样保留**——数据停在最后一次成功更新，查询面（`GET /api/v1/pulse/spectrum/{issue}`）照常可读旧光谱与冻结原因。
 - 冻结原因 code 取值：`not_configured`（`FDZX__INFOSTREAM_BASE_URL` 未设，fd-info 未上产）/ `unreachable` / `upstream_error` / `protocol_error`（客户端短退避 ×2 重试后仍失败的结构化归类）/ `source_unavailable`（健康度显示政治源不 ok，detail 带上游 last_error 原文）。
 - **解冻**：无手工解冻动作——上游恢复后下一次 `ingest_spectrum_update` 自动续拉（游标持久化，从断点继续、不重拉不漏），成功后 `frozen_reason` 置 NULL。恢复判定以 `stream_health` 的 `status` 回 `ok` 且连续失败归零为准，避免闪断抖动；建议冻结期间降频探测（如 60s 一次），不要每环都打。
-- **运行方式（现状）**：`ingest_spectrum_update` 是库函数，当前无 HTTP 路由、无 CronJob——由运维/调度侧按议题驱动调用；每次调用翻页上限 50 页防失控循环。
+- **运行方式**：`ingest_spectrum_update` 是库函数（无 HTTP 路由）；生产由 fd-prod CronJob `fd-zhengxin-pulse`（`python -m fd_zhengxin_api.pulse_cli`，默认刷新「自然资源」「部委发布」）每日驱动，每次调用翻页上限 50 页防失控循环；运维仍可手动触发同一 Job 刷新。
 - 口径铁律：缺证据的强断言不产出（有断言但拿不到逐字校验通过的证据 → 该立场不进光谱，计入 `dropped_no_evidence`）；证据写校验 `quote ≡ body[start:end]`（LLM 给的 span 同样过校验，不过即丢）；同 item 修订（raw_hash 变）先撤旧证据再补新；光谱产物过 `guard_output`（当代议题单立场光谱会被 R-BAL-001 判 block，查询面带裁决返回）。
 - 已知上游缺口（`docs/info-stream-probe.md` §4）：fd-info 的 `search_info` 在 text-core 失联时返回空结果**无降级原因字段**——政心侧不把 `mode:"text-core"` + `count:0` 当真无命中；网关登记与 CronJob 上线（fd-info tasks 2.6 / 1.5.1）完成前，政治源链路没有生产可用性，上线计划须与之对齐或自备冻结态。
 
