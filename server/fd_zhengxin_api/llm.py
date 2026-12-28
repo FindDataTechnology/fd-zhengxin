@@ -43,6 +43,9 @@ def chat(
         "messages": messages,
         "temperature": temperature,
         "max_tokens": max_tokens,
+        # 网关会路由到带 reasoning 的模型（deepseek-v4.1-flash 等）；显式关闭思考
+        # 避免推理 tokens 吃光 max_tokens 导致 message.content 为空（"empty content"）。
+        "reasoning": {"enabled": False},
     }
     try:
         resp = httpx.post(
@@ -85,6 +88,9 @@ def chat_with_usage(
         "messages": messages,
         "temperature": temperature,
         "max_tokens": max_tokens,
+        # 网关会路由到带 reasoning 的模型（deepseek-v4.1-flash 等）；显式关闭思考
+        # 避免推理 tokens 吃光 max_tokens 导致 message.content 为空（"empty content"）。
+        "reasoning": {"enabled": False},
     }
     try:
         resp = httpx.post(
