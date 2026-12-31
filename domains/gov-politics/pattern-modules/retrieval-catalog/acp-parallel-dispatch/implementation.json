@@ -1,0 +1,30 @@
+{
+  "schema": "domain-pattern-module-implementation/v1",
+  "status": "implemented",
+  "domain": "gov-politics",
+  "pattern": "retrieval-catalog",
+  "module": "acp-parallel-dispatch",
+  "summary": "ACP 并行派发由平台编排内核执行；本项目不实现调度器，只登记 bearer 鉴权的调用面证据。",
+  "evidence": [
+    "path:server/fd_zhengxin_api/mcp_server.py",
+    "path:server/tests/test_mcp_bearer.py"
+  ],
+  "checks": [
+    "node /Users/chengsishi/finddata/paas-domain-orchestration-wt/scripts/domain-pattern-rollout.mjs audit --domain gov-politics --project . --repo /Users/chengsishi/finddata/paas-domain-orchestration-wt"
+  ],
+  "updated": "2026-12-31",
+  "platform_bindings": [
+    {
+      "capability": "acp-dispatch-policy",
+      "evidence": [
+        "path:lib/subagent-policy.js"
+      ]
+    },
+    {
+      "capability": "orchestration-mode",
+      "evidence": [
+        "path:lib/development-mode.js"
+      ]
+    }
+  ]
+}

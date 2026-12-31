@@ -1,0 +1,36 @@
+schema: tide-verification-bindings/1
+domain: gov-politics
+# fd-zhengxin 项目级验证绑定：把 gov-politics retrieval-catalog 的真实验收命令
+# 登记为可被 Tide 清单合并校验的分片。story/scenario 指向平台仓的 gov-politics
+# 蓝图故事（项目仓不自带蓝图），tests 指向本项目仓内真实可跑的测试文件。
+bindings:
+  - id: bind-fd-zhengxin-gov-politics-orch-1
+    blueprint: product-blueprints/gov-politics.yaml
+    story: us-gov-politics-orchestration-loop
+    scenario: acc-gov-politics-orch-1
+    title: fd-zhengxin 长程编排：工作包切分与批次验收
+    evidenceMode: mock
+    note: 项目侧登记的是「平台编排内核驱动本项目」的证据锚；调度实现不在项目仓。
+    tests:
+      - kind: node
+        file: lib/goal-loop-scanner.js
+  - id: bind-fd-zhengxin-gov-politics-verify-1
+    blueprint: product-blueprints/gov-politics.yaml
+    story: us-gov-politics-evidence-self-iteration
+    scenario: acc-gov-politics-iter-1
+    title: fd-zhengxin 场景级验证绑定与自迭代收敛
+    evidenceMode: real
+    note: 真实来源——本项目 pytest 回归（真库、真数据面接口）。
+    tests:
+      - kind: node
+        file: server/tests/test_reference_contract.py
+  - id: bind-fd-zhengxin-gov-politics-pulse-1
+    blueprint: product-blueprints/gov-politics.yaml
+    story: us-gov-politics-acp-packet-parallel
+    scenario: acc-gov-politics-pkt-1
+    title: fd-zhengxin 并行派发证据：MCP 工具面 bearer 鉴权
+    evidenceMode: real
+    note: 真实来源——本项目 MCP 工具面与 bearer 鉴权测试。
+    tests:
+      - kind: node
+        file: server/tests/test_mcp_bearer.py

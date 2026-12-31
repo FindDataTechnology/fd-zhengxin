@@ -1,0 +1,30 @@
+{
+  "schema": "domain-pattern-module-implementation/v1",
+  "status": "implemented",
+  "domain": "gov-politics",
+  "pattern": "retrieval-catalog",
+  "module": "self-iteration",
+  "summary": "自迭代判据来自脉搏快照与回归测试：数据面更新时间与冻结降级可查。",
+  "evidence": [
+    "path:server/fd_zhengxin_api/pulse.py",
+    "path:server/tests/test_pulse.py"
+  ],
+  "checks": [
+    "node /Users/chengsishi/finddata/paas-domain-orchestration-wt/scripts/domain-pattern-rollout.mjs audit --domain gov-politics --project . --repo /Users/chengsishi/finddata/paas-domain-orchestration-wt"
+  ],
+  "updated": "2026-12-31",
+  "platform_bindings": [
+    {
+      "capability": "domain-pattern-engine",
+      "evidence": [
+        "path:lib/domain-pattern.js"
+      ]
+    },
+    {
+      "capability": "goal-loop",
+      "evidence": [
+        "path:lib/goal-loop.js"
+      ]
+    }
+  ]
+}

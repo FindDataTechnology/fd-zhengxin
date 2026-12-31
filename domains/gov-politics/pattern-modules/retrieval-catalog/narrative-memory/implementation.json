@@ -1,0 +1,30 @@
+{
+  "schema": "domain-pattern-module-implementation/v1",
+  "status": "implemented",
+  "domain": "gov-politics",
+  "pattern": "retrieval-catalog",
+  "module": "narrative-memory",
+  "summary": "叙事记忆走永忆/知库平台能力；本项目登记审计链证据（llm_ledger 只追加账本）。",
+  "evidence": [
+    "path:server/fd_zhengxin_api/llm_ledger.py",
+    "path:server/tests/test_llm_ledger.py"
+  ],
+  "checks": [
+    "node /Users/chengsishi/finddata/paas-domain-orchestration-wt/scripts/domain-pattern-rollout.mjs audit --domain gov-politics --project . --repo /Users/chengsishi/finddata/paas-domain-orchestration-wt"
+  ],
+  "updated": "2026-12-31",
+  "platform_bindings": [
+    {
+      "capability": "work-narrative",
+      "evidence": [
+        "path:lib/work-narrative.js"
+      ]
+    },
+    {
+      "capability": "artifact-ledger",
+      "evidence": [
+        "path:lib/artifact-ledger.js"
+      ]
+    }
+  ]
+}

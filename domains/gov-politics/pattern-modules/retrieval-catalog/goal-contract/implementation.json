@@ -1,0 +1,30 @@
+{
+  "schema": "domain-pattern-module-implementation/v1",
+  "status": "implemented",
+  "domain": "gov-politics",
+  "pattern": "retrieval-catalog",
+  "module": "goal-contract",
+  "summary": "长程目标契约复用平台 Goal Loop：扫描/轮次/决策由 FACET Tide 提供，本项目只登记目标契约入口与证据锚。",
+  "evidence": [
+    "path:server/fd_zhengxin_api/mcp_server.py",
+    "path:server/tests/test_mcp_server.py"
+  ],
+  "checks": [
+    "node /Users/chengsishi/finddata/paas-domain-orchestration-wt/scripts/domain-pattern-rollout.mjs audit --domain gov-politics --project . --repo /Users/chengsishi/finddata/paas-domain-orchestration-wt"
+  ],
+  "updated": "2026-12-31",
+  "platform_bindings": [
+    {
+      "capability": "goal-loop",
+      "evidence": [
+        "path:lib/goal-loop.js"
+      ]
+    },
+    {
+      "capability": "goal-gap-scan",
+      "evidence": [
+        "path:lib/goal-loop-scanner.js"
+      ]
+    }
+  ]
+}

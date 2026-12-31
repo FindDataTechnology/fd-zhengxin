@@ -1,5 +1,10 @@
 schema: domain-pattern-adoption/v1
 domain: gov-politics
-pattern: retrieval-catalog@0.3.0
+pattern: retrieval-catalog@0.4.0
 source: docs/domain-patterns
 updated: '2026-12-31'
+history:
+  - date: '2026-12-31'
+    from: retrieval-catalog@0.3.0
+    to: retrieval-catalog@0.4.0
+    note: domain-pattern rollout --upgrade

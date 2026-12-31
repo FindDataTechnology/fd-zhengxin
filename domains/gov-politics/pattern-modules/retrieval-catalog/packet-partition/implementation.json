@@ -1,0 +1,30 @@
+{
+  "schema": "domain-pattern-module-implementation/v1",
+  "status": "implemented",
+  "domain": "gov-politics",
+  "pattern": "retrieval-catalog",
+  "module": "packet-partition",
+  "summary": "工作包切分由 Tide/Facet 工作流内核负责；本项目登记 MCP 工具面作为包内可调用的真实端点证据。",
+  "evidence": [
+    "path:server/fd_zhengxin_api/mcp_server.py",
+    "path:server/tests/test_mcp_server.py"
+  ],
+  "checks": [
+    "node /Users/chengsishi/finddata/paas-domain-orchestration-wt/scripts/domain-pattern-rollout.mjs audit --domain gov-politics --project . --repo /Users/chengsishi/finddata/paas-domain-orchestration-wt"
+  ],
+  "updated": "2026-12-31",
+  "platform_bindings": [
+    {
+      "capability": "sprint-packetization",
+      "evidence": [
+        "path:lib/facet-sprint.js"
+      ]
+    },
+    {
+      "capability": "goal-loop",
+      "evidence": [
+        "path:lib/goal-loop.js"
+      ]
+    }
+  ]
+}

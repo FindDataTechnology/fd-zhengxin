@@ -1,0 +1,23 @@
+{
+  "schema": "domain-pattern-module-implementation/v1",
+  "status": "implemented",
+  "domain": "gov-politics",
+  "pattern": "retrieval-catalog",
+  "module": "verification-bindings",
+  "summary": "场景级验证绑定登记在本项目 checkout 的 verification/bindings 分片，由 Tide 清单合并校验。",
+  "evidence": [
+    "path:verification/bindings/gov-politics.yaml"
+  ],
+  "checks": [
+    "node /Users/chengsishi/finddata/paas-domain-orchestration-wt/scripts/domain-pattern-rollout.mjs audit --domain gov-politics --project . --repo /Users/chengsishi/finddata/paas-domain-orchestration-wt"
+  ],
+  "updated": "2026-12-31",
+  "platform_bindings": [
+    {
+      "capability": "verification-bindings",
+      "evidence": [
+        "path:lib/tide-verification-manifest.js"
+      ]
+    }
+  ]
+}

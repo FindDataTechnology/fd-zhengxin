@@ -16,5 +16,18 @@
     "server/.venv/bin/pytest -q server/tests/test_cards_lifecycle.py server/tests/test_decisions.py"
   ],
   "updated": "2026-12-31",
-  "platform_bindings": []
+  "platform_bindings": [
+    {
+      "capability": "rbac-decision",
+      "evidence": [
+        "path:lib/rbac-decision.js"
+      ]
+    },
+    {
+      "capability": "ability-i18n",
+      "evidence": [
+        "path:lib/ability-i18n.js"
+      ]
+    }
+  ]
 }
