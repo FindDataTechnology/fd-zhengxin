@@ -1,0 +1,19 @@
+{
+  "schema": "domain-pattern-module-implementation/v1",
+  "status": "implemented",
+  "domain": "gov-politics",
+  "pattern": "retrieval-catalog",
+  "module": "data-surfaces",
+  "summary": "政心参照系与柏讯信息流数据面客户端（只读/降级/契约测试）在 fd-zhengxin 落地。",
+  "evidence": [
+    "path:server/fd_zhengxin_api/reference_client.py",
+    "path:server/fd_zhengxin_api/infostream_client.py",
+    "path:server/tests/test_reference_contract.py",
+    "path:server/tests/test_pulse.py"
+  ],
+  "checks": [
+    "server/.venv/bin/pytest -q server/tests/test_reference_contract.py"
+  ],
+  "updated": "2026-12-31",
+  "platform_bindings": []
+}

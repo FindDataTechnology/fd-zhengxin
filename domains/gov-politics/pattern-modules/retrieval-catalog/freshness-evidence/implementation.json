@@ -1,0 +1,18 @@
+{
+  "schema": "domain-pattern-module-implementation/v1",
+  "status": "implemented",
+  "domain": "gov-politics",
+  "pattern": "retrieval-catalog",
+  "module": "freshness-evidence",
+  "summary": "脉搏快照冻结降级与数据新鲜度证据链在 fd-zhengxin 落地。",
+  "evidence": [
+    "path:server/fd_zhengxin_api/pulse.py",
+    "path:server/fd_zhengxin_api/pulse_cli.py",
+    "path:server/tests/test_pulse.py"
+  ],
+  "checks": [
+    "server/.venv/bin/pytest -q server/tests/test_pulse.py"
+  ],
+  "updated": "2026-12-31",
+  "platform_bindings": []
+}

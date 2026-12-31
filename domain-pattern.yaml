@@ -1,0 +1,5 @@
+schema: domain-pattern-adoption/v1
+domain: gov-politics
+pattern: retrieval-catalog@0.3.0
+source: docs/domain-patterns
+updated: '2026-12-31'

@@ -1,0 +1,20 @@
+{
+  "schema": "domain-pattern-module-implementation/v1",
+  "status": "implemented",
+  "domain": "gov-politics",
+  "pattern": "retrieval-catalog",
+  "module": "search-ui",
+  "summary": "政心工作台入口、对象输入与判断层界面在 fd-zhengxin web 落地。",
+  "evidence": [
+    "path:web/src/pages/Workbench.tsx",
+    "path:web/src/pages/workbench/JudgmentCard.tsx",
+    "path:web/src/pages/entries.test.tsx",
+    "path:web/src/api/client.ts",
+    "path:web/src/api/client.test.ts"
+  ],
+  "checks": [
+    "npm --prefix web test -- --run src/pages/entries.test.tsx src/api/client.test.ts"
+  ],
+  "updated": "2026-12-31",
+  "platform_bindings": []
+}

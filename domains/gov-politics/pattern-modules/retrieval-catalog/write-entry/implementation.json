@@ -1,0 +1,20 @@
+{
+  "schema": "domain-pattern-module-implementation/v1",
+  "status": "implemented",
+  "domain": "gov-politics",
+  "pattern": "retrieval-catalog",
+  "module": "write-entry",
+  "summary": "理解卡/判断记录/情境声明等个人层写入口与审计测试在 fd-zhengxin 落地。",
+  "evidence": [
+    "path:server/fd_zhengxin_api/cards_api.py",
+    "path:server/fd_zhengxin_api/decisions_api.py",
+    "path:web/src/pages/Mine.tsx",
+    "path:server/tests/test_cards_lifecycle.py",
+    "path:server/tests/test_decisions.py"
+  ],
+  "checks": [
+    "server/.venv/bin/pytest -q server/tests/test_cards_lifecycle.py server/tests/test_decisions.py"
+  ],
+  "updated": "2026-12-31",
+  "platform_bindings": []
+}
